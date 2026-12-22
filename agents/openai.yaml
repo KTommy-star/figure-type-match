@@ -1,0 +1,4 @@
+interface:
+  display_name: "figure-type-match"
+  short_description: "按论文实际排版宽度匹配图内字号，重排标签并检查最终成稿"
+  default_prompt: "使用 $figure-type-match 让图内普通文字接近正文大小，保留标题层级并检查实际排版。"

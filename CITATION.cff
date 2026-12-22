@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use figure-type-match in your work, please cite it as below."
+type: software
+title: "figure-type-match"
+abstract: "Match figure labels to the surrounding text at publication size: a portable Agent Skill with a local CLI for placed-image measurement, body-size probing, type planning, layout fitting and clean PNG relabeling on macOS, Windows and Linux."
+authors:
+  - name: "KTommy-star"
+version: 1.1.0
+date-released: 2026-12-20
+license: MIT
+repository-code: "https://github.com/KTommy-star/figure-type-match"
+keywords:
+  - agent-skill
+  - figure-typography
+  - manuscript-figures
+  - typesetting
+  - nodejs

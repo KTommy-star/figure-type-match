@@ -1,0 +1,9 @@
+{
+  "width": 1200, "height": 600, "placedWidthPt": 240, "bodyPt": 10,
+  "fonts": ["times"],
+  "labels": [
+    {"text":"Calibration", "x":600, "y":100, "width":800, "role":"heading"},
+    {"text":"Input", "x":300, "y":500, "width":380},
+    {"text":"Output", "x":900, "y":500, "width":380}
+  ]
+}

@@ -1,0 +1,266 @@
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="figure-type-match 页面顶部">
+      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="4" y="5" width="38" height="38" rx="11" fill="var(--yellow)" stroke="var(--ink)" stroke-width="3.4"/>
+        <path d="M13 32 L24 14 L35 32" fill="none" stroke="var(--ink)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M18 26 L30 26" fill="none" stroke="var(--pink)" stroke-width="3.6" stroke-linecap="round"/>
+        <circle cx="37" cy="11" r="4.5" fill="var(--pink)" stroke="var(--ink)" stroke-width="2.4"/>
+      </svg>
+      <span>figure-type-match</span>
+    </a>
+    <nav class="nav" aria-label="页面导航">
+      <a href="#workflow">三步流程</a>
+      <a href="#calc">字号试算</a>
+      <a href="#roles">倍率与守卫</a>
+      <a href="#start">安装</a>
+      <a href="#faq">边界</a>
+    </nav>
+    <div class="tools">
+      <button class="pill-btn" id="motionBtn" type="button" aria-pressed="false" title="暂停或继续页面动效">动效：开</button>
+      <button class="pill-btn" id="themeBtn" type="button" title="切换浅色 / 深色 / 跟随系统">主题：自动</button>
+      <a class="gh" href="https://github.com/KTommy-star/figure-type-match">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="page-title">
+    <div class="wrap">
+      <h1 class="sr-only" id="page-title">figure-type-match：图内标签按正文实际字号重排</h1>
+      <div class="hero-art">
+        <svg class="spark s1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 C13 8 16 11 23 12 C16 13 13 16 12 23 C11 16 8 13 1 12 C8 11 11 8 12 1 Z" fill="currentColor" stroke="var(--ink)" stroke-width="1.6"/></svg>
+        <svg class="spark s2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 C13 8 16 11 23 12 C16 13 13 16 12 23 C11 16 8 13 1 12 C8 11 11 8 12 1 Z" fill="currentColor" stroke="var(--ink)" stroke-width="1.6"/></svg>
+        <svg class="spark s3" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 C13 8 16 11 23 12 C16 13 13 16 12 23 C11 16 8 13 1 12 C8 11 11 8 12 1 Z" fill="currentColor" stroke="var(--ink)" stroke-width="1.6"/></svg>
+        {{ART:hero}}
+      </div>
+      <div class="hero-copy">
+        <p class="lede">图内标签按正文实际字号重排：<b>probe</b> 从任意页面尺寸的 PDF 读出正文主字号，<b>measure</b> 量出图的放置宽度，<b>fit</b> / <b>plan</b> 按角色倍率换算画布字号，<b>render</b> 把矢量标签画到无字底图上。可移植的 Agent Skill 加本地 CLI，macOS、Windows、Linux 通用，全程本地运行。</p>
+        <div class="cta">
+          <a class="btn primary" href="#start">快速安装</a>
+          <a class="btn" href="#workflow">看三步流程</a>
+          <a class="btn ghost" href="https://github.com/KTommy-star/figure-type-match#readme">README</a>
+        </div>
+        <ul class="facts" aria-label="关键数字">
+          <li><b>5</b><span>CLI 命令<br>measure · probe · fit · plan · render</span></li>
+          <li><b>4</b><span>角色倍率<br>1 / 0.9 / 1.16 / 1.35</span></li>
+          <li><b>0</b><span>上传与 API key<br>本地运行</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="workflow" aria-labelledby="h-workflow">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">01–03 · WORKFLOW</span>
+        <h2 id="h-workflow">三步流程</h2>
+        <p>三条命令对应三张插画；<code>probe</code> 与 <code>fit</code> 负责把任意页面尺寸的论文读成同一套输入：从 PDF 文字层取正文主字号、从位图取放置宽度，再代入同一公式。图中数值取自 <code>examples/layout.json</code>（画布 1200 × 600、<code>placedWidthPt 240</code>、<code>bodyPt 10</code>）、<code>scripts/type.cjs</code> 的角色倍率与 README 的 Worked example。</p>
+      </div>
+
+      <div class="steps">
+        <article class="step card violet" id="step-measure">
+          <div class="pic">{{ART:measure}}</div>
+          <div class="step-body">
+            <span class="num">01 · MEASURE</span>
+            <h3><code>measure</code> 量出放置尺寸</h3>
+            <p>读取指定页的嵌入位图，按 <code>pdfimages</code> 的整数 PPI 估算每张图在版面上的放置宽高；存在舍入误差，不检测正文字号，正文字号可从 LaTeX、Word 样式或 PDF 字体信息读取。</p>
+            <div class="cmd"><span class="caret">▸</span><code>node scripts/type.cjs measure manuscript.pdf 3</code><button class="copy" type="button" data-copy="node scripts/type.cjs measure manuscript.pdf 3">复制</button></div>
+            <p class="note">插画中的 240 pt 即示例布局的 placedWidthPt；页面是示意图，不是真实稿件。</p>
+          </div>
+        </article>
+
+        <article class="step card" id="step-plan">
+          <div class="pic">{{ART:plan}}</div>
+          <div class="step-body">
+            <span class="num">02 · PLAN</span>
+            <h3><code>plan</code> 按角色倍率算字号</h3>
+            <p>以正文为基准，按角色倍率与「画布宽 ÷ 放置宽度」输出每个标签的目标字号；统一使用每英寸 72 点的 PDF 单位。顶层 <code>roles</code> 映射或单个标签的 <code>pt</code> 可覆盖默认倍率。</p>
+            <div class="cmd"><span class="caret">▸</span><code>node scripts/type.cjs fit manuscript.pdf 3 examples/layout.json --out resolved.json</code><button class="copy" type="button" data-copy="node scripts/type.cjs fit manuscript.pdf 3 examples/layout.json --out resolved.json">复制</button></div>
+            <p class="note">fit 把 PDF 的正文主字号与放置宽度自动代入同一公式（--image N 选第 N 张图，--body 覆盖字号）；也可直接 plan 手动规划。示例里 Calibration 为 heading：11.6 pt → 58 u，Input / Output 为 50 u。</p>
+          </div>
+        </article>
+
+        <article class="step card cyan" id="step-render">
+          <div class="pic">{{ART:render}}</div>
+          <div class="step-body">
+            <span class="num">03 · RENDER</span>
+            <h3><code>render</code> 在干净底图上重绘</h3>
+            <p>在已移除标签的静态 8 位 sRGB PNG 上，把文字转成矢量路径后渲染，输出保留输入像素尺寸；底图与布局宽高比必须相同，分辨率可以不同。</p>
+            <div class="cmd"><span class="caret">▸</span><code>node scripts/type.cjs render examples/layout.json clean.png labeled.png</code><button class="copy" type="button" data-copy="node scripts/type.cjs render examples/layout.json clean.png labeled.png">复制</button></div>
+            <p class="note">标签重叠、越界、缺字或目标文件已存在时拒绝输出，出错返回非零状态。</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="auto-strip">
+        <div class="auto-item"><b>任意页面尺寸</b><span>probe 从 PDF 文字层读出页面 pt、正文主字号、行距与候选字号；不假设 A4，非标准版心、任意图宽都按实际点数折算。</span></div>
+        <div class="auto-item"><b>macOS · Windows · Linux</b><span>同一套命令与同一套 Poppler 工具（pdfimages / pdftohtml）；字体可写 <code>times</code>、<code>arial</code> 等名字或 TTF 路径。</span></div>
+        <div class="auto-item"><b>图尊重正文</b><span>字号 = bodyPt × 角色倍率 × 画布宽 ÷ 放置宽度；改的是标签字号与层级，不改图版尺寸、实验数据与图像内容。</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="calc" aria-labelledby="h-calc">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">INTERACTIVE · 同一公式</span>
+        <h2 id="h-calc">字号试算</h2>
+        <p>与 <code>scripts/type.cjs</code> 的 <code>plan</code> 同一公式：<b>字号 = bodyPt × 角色倍率 × 画布宽 ÷ 放置宽度</b>。默认值即 <code>examples/layout.json</code>，拖动滑块或切换角色查看结果。</p>
+      </div>
+      <div class="calc">
+        <form class="card controls" id="calcForm" aria-label="字号试算参数" onsubmit="return false">
+          <div class="field">
+            <label for="bodyPt">正文字号 bodyPt <small>pt</small> <output id="bodyPtOut" for="bodyPt">10</output></label>
+            <input id="bodyPt" name="bodyPt" type="range" min="6" max="18" step="0.5" value="10">
+          </div>
+          <div class="field">
+            <label for="placedWidthPt">放置宽度 placedWidthPt <small>pt</small> <output id="placedWidthPtOut" for="placedWidthPt">240</output></label>
+            <input id="placedWidthPt" name="placedWidthPt" type="range" min="60" max="480" step="5" value="240">
+          </div>
+          <div class="field">
+            <label for="canvasWidth">画布宽度 width <small>u</small> <output id="canvasWidthOut" for="canvasWidth">1200</output></label>
+            <input id="canvasWidth" name="canvasWidth" type="range" min="600" max="2400" step="50" value="1200">
+          </div>
+          <div class="field">
+            <label id="roleLabel">角色 role <small>× bodyPt</small></label>
+            <div class="roles-pick" role="radiogroup" aria-labelledby="roleLabel">
+              <input type="radio" name="role" id="role-compact" value="compact" data-mult="0.9"><label for="role-compact">compact <b>0.9×</b></label>
+              <input type="radio" name="role" id="role-body" value="body" data-mult="1" checked><label for="role-body">body <b>1.0×</b></label>
+              <input type="radio" name="role" id="role-heading" value="heading" data-mult="1.16"><label for="role-heading">heading <b>1.16×</b></label>
+              <input type="radio" name="role" id="role-title" value="title" data-mult="1.35"><label for="role-title">title <b>1.35×</b></label>
+            </div>
+          </div>
+        </form>
+        <div class="result" aria-live="polite">
+          <span class="label">TARGET SIZE · 画布单位 u</span>
+          <div class="big" id="calcBig">50 u</div>
+          <div class="formula" id="calcFormula">10 pt × 1.00 × 1200 ÷ 240 = <em>50 u</em></div>
+          <p class="hint" id="calcHint">默认值：10 pt 正文，240 pt 放置宽度，1200 u 画布。与示例布局的 Input / Output 标签一致。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="roles" aria-labelledby="h-roles">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">ROLES × GUARDS</span>
+        <h2 id="h-roles">角色倍率与拒绝条件</h2>
+        <p>倍率决定层级，守卫决定哪些布局不能输出。两者都在 <code>scripts/type.cjs</code> 里，改的是「字号与版面对应关系」，不会改动图的实验内容。</p>
+      </div>
+      <div class="duo">
+        <div class="card pink">
+          <h3>四个角色倍率</h3>
+          <p class="sub">默认值：1 / 0.9 / 1.16 / 1.35 × bodyPt。</p>
+          <div class="bars" aria-hidden="true">
+            <div class="barrow"><span>compact</span><div class="track"><div class="fill" style="width:66.7%"></div></div><b>0.9×</b></div>
+            <div class="barrow"><span>body</span><div class="track"><div class="fill" style="width:74.1%"></div></div><b>1.0×</b></div>
+            <div class="barrow"><span>heading</span><div class="track"><div class="fill" style="width:85.9%"></div></div><b>1.16×</b></div>
+            <div class="barrow"><span>title</span><div class="track"><div class="fill" style="width:100%"></div></div><b>1.35×</b></div>
+          </div>
+          <p class="note" style="color:var(--muted);font-size:14px;margin:16px 0 0">窄框用 compact，主说明用 body，阶段标题用 heading，图题用 title；可按出版方要求改写 <code>roles</code> 映射或在单个标签上写 <code>pt</code>。</p>
+        </div>
+        <div class="card cyan">
+          <h3>render 拒绝的四种情况</h3>
+          <p class="sub">出现任一情况就不写文件，并返回非零状态。</p>
+          <ul class="guards">
+            <li><span class="x" aria-hidden="true">×</span>overlap<small>标签相互重叠</small></li>
+            <li><span class="x" aria-hidden="true">×</span>clipped<small>标签越出画布</small></li>
+            <li><span class="x" aria-hidden="true">×</span>missing glyph<small>字体缺字</small></li>
+            <li><span class="x" aria-hidden="true">×</span>overwrite<small>目标文件已存在</small></li>
+          </ul>
+          <p class="note" style="color:var(--muted);font-size:14px;margin:16px 0 0">若标签过长，先改写、换行或移框再重排；脚本只检查文字之间与画布边界，不判断文字是否挡住图形。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="start" aria-labelledby="h-start">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">QUICKSTART</span>
+        <h2 id="h-start">快速安装</h2>
+        <p>需要 Node.js 22.12+ 与 npm，macOS、Windows、Linux 通用；PDF 测量与正文探测另需 Poppler 的 <code>pdfimages</code> 与 <code>pdftohtml</code>（macOS <code>brew install poppler</code>，Windows <code>winget install oschwartz10612.Poppler</code>）。安装到空闲的技能目录，其他 Agent 可替换目标父目录或直接读取本仓库 <code>SKILL.md</code>。</p>
+      </div>
+      <div class="start-grid">
+        <div class="code-card">
+          <div class="bar-top"><span class="dot p"></span><span class="dot y"></span><span class="dot c"></span><span>~/skills/figure-type-match</span></div>
+<pre><code><span class="c"># 安装到技能目录并自检</span>
+<span class="p">$</span> git clone https://github.com/KTommy-star/figure-type-match.git "$HOME/.codex/skills/figure-type-match"
+<span class="p">$</span> cd "$HOME/.codex/skills/figure-type-match"
+<span class="p">$</span> npm ci
+<span class="p">$</span> npm test
+
+<span class="c"># 三步命令</span>
+<span class="x">$</span> node scripts/type.cjs measure manuscript.pdf 3
+<span class="x">$</span> node scripts/type.cjs plan examples/layout.json
+<span class="x">$</span> node scripts/type.cjs render examples/layout.json clean.png labeled.png
+
+<span class="c"># 任意稿件：探测正文主字号并自动适配模板（macOS / Windows）</span>
+<span class="p">$</span> node scripts/type.cjs probe manuscript.pdf 3
+<span class="p">$</span> node scripts/type.cjs fit manuscript.pdf 3 examples/layout.json --out resolved.json</code></pre>
+          <div class="code-actions">
+            <button class="copy" type="button" data-copy="git clone https://github.com/KTommy-star/figure-type-match.git &quot;$HOME/.codex/skills/figure-type-match&quot;
+cd &quot;$HOME/.codex/skills/figure-type-match&quot;
+npm ci
+npm test">复制安装命令</button>
+            <button class="copy" type="button" data-copy="node scripts/type.cjs measure manuscript.pdf 3
+node scripts/type.cjs plan examples/layout.json
+node scripts/type.cjs render examples/layout.json clean.png labeled.png">复制三步命令</button>
+            <button class="copy" type="button" data-copy="node scripts/type.cjs probe manuscript.pdf 3
+node scripts/type.cjs fit manuscript.pdf 3 examples/layout.json --out resolved.json">复制探测与适配</button>
+          </div>
+        </div>
+        <div class="start-side">
+          <div class="chips" aria-label="环境与依赖">
+            <span class="chip">Node.js ≥ 22.12</span>
+            <span class="chip">macOS · Windows · Linux</span>
+            <span class="chip">Poppler pdfimages · pdftohtml</span>
+            <span class="chip">无需 API key</span>
+            <span class="chip">本地上传 0 次</span>
+          </div>
+          <blockquote class="quote">用 <code>$figure-type-match</code> 调整论文中单栏和跨栏图的字号，正文说明尽量一致，保留标题层级，完成后重新编译并检查。</blockquote>
+          <div class="chips">
+            <a class="chip" href="https://github.com/KTommy-star/figure-type-match/blob/main/SKILL.md">SKILL.md</a>
+            <a class="chip" href="https://github.com/KTommy-star/figure-type-match#readme">README</a>
+            <a class="chip" href="https://github.com/KTommy-star/figure-type-match/issues">反馈 Issue</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="h-faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">BOUNDARIES</span>
+        <h2 id="h-faq">边界与常见问题</h2>
+        <p>把口径写清楚，比把功能说大更有用。</p>
+      </div>
+      <div class="faqs">
+        <div class="card faq"><h3>正文大小是怎么读出来的？</h3><p><code>probe</code> 用 <code>pdftohtml -xml -zoom 1</code> 读文字层，按字符数占比最大的字号估计正文主字号，并给出候选字号、字体族与行距；<code>fit</code> 再把它与放置宽度代入模板。对旋转、拼贴、非等比缩放或矢量图，应检查文档变换矩阵或源文件。</p></div>
+        <div class="card faq"><h3>单位怎么换算？</h3><p>统一使用每英寸 72 点的 PDF 单位：毫米乘 72/25.4，TeX pt 乘 72/72.27。原图裁剪时按裁剪前完整图片的放置宽度计算。</p></div>
+        <div class="card faq"><h3>CLI 不做什么？</h3><p>不擦除原图文字、不 OCR 扁平图片、不编辑 Word 文件、不运行文档编译器；源文件选择、可编辑文档修改与目视检查由宿主 Agent 的工具完成。</p></div>
+        <div class="card faq"><h3>测试覆盖什么？</h3><p>4 个测试：字号换算、字体名跨平台解析、渲染与越界/重叠/覆盖保护、任意页面 PDF 的 <code>probe</code> 与 <code>fit</code>（缺少 Poppler 时自动跳过）；只使用合成标签与测试图形。</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="logo">{{ART:logo}}</div>
+    <p class="sign">Designed &amp; maintained by <b>Tomphie</b> · <a href="https://github.com/KTommy-star">KTommy-star</a></p>
+    <div class="links">
+      <a href="https://github.com/KTommy-star/figure-type-match">GitHub 仓库</a>
+      <a href="https://github.com/KTommy-star/figure-type-match#readme">README</a>
+      <a href="https://github.com/KTommy-star/figure-type-match/blob/main/SKILL.md">SKILL.md</a>
+      <a href="https://github.com/KTommy-star/figure-type-match/issues">Issues</a>
+      <a href="https://github.com/KTommy-star/figure-type-match/blob/main/LICENSE">License</a>
+    </div>
+    <p class="fine">代码 MIT · 文档与原创插画 CC BY 4.0（署名 figure-type-match · KTommy-star）。插画为原创 SVG，文字已转轮廓；Tomphie 品牌标志与签名为作者个人品牌资产、保留所有权利，不在 CC BY 4.0 范围内；字体 Dela Gothic One / Space Grotesk / JetBrains Mono（SIL OFL 1.1）。插画为编辑层示意，不是实验数据或界面截图。</p>
+  </div>
+</footer>
